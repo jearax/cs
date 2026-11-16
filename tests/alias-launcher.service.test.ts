@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 
 import { describe, expect, it } from 'vitest';
 
+import { atomicWriteFile } from '@/core/utils/atomic-write.util';
 import { csConfigPath, launcherPath } from '@/modules/profiles/constants/paths.constant';
 
 import { runCli } from './support/cli';
@@ -39,6 +40,7 @@ describe('the alias launcher', () => {
 		const launcher = await readFile(launcherPath('planner'), 'utf8');
 
 		expect(launcher).toContain('~/.config/cs/profiles/work.json');
+		expect(launcher).toContain('"$@"');
 		expect(launcher).not.toContain('sk-fake-token');
 	});
 
@@ -118,6 +120,30 @@ describe('the alias launcher', () => {
 
 		const launcher = await readFile(launcherPath('planner'), 'utf8');
 
-		expect(launcher).toContain('exec claude --settings ~/.config/cs/profiles/work.json');
+		expect(launcher).toContain('exec claude --settings ~/.config/cs/profiles/work.json "$@"');
+	});
+
+	it('re-renders every alias launcher on use, whatever its target', async () => {
+		await seedProfile('work');
+		await seedProfile('other');
+		await runCli(['alias', 'planner', 'work']);
+		await runCli(['alias', 'cooker', 'other']);
+
+		// A pre-argument launcher left on disk by an older cs: use must rewrite it too.
+		await atomicWriteFile(
+			launcherPath('planner'),
+			'#!/bin/sh\nexec claude --settings ~/.config/cs/profiles/work.json\n',
+			0o755
+		);
+
+		const { exitCode } = await runCli(['use', 'work']);
+
+		expect(exitCode).toBe(0);
+
+		const planner = await readFile(launcherPath('planner'), 'utf8');
+		const cooker = await readFile(launcherPath('cooker'), 'utf8');
+
+		expect(planner).toContain('exec claude --settings ~/.config/cs/profiles/work.json "$@"');
+		expect(cooker).toContain('exec claude --settings ~/.config/cs/profiles/other.json "$@"');
 	});
 });

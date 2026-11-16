@@ -7,5 +7,5 @@ export const buildLauncherName = (profileName: string): string => {
 
 /** The launcher carries no secret: it names the artifact that holds the token. */
 export const buildLauncherContent = (profileName: string): string => {
-	return `#!/bin/sh\nexec claude --settings ${profileArtifactHomePath(profileName)}\n`;
+	return `#!/bin/sh\nexec claude --settings ${profileArtifactHomePath(profileName)} "$@"\n`;
 };

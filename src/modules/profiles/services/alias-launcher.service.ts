@@ -19,26 +19,15 @@ export const removeAliasLauncher = async (aliasName: string): Promise<void> => {
 	await rm(launcherPath(aliasName), { force: true });
 };
 
-/** Every alias whose target is the given profile. */
-export const aliasesForProfile = (aliases: Record<string, string>, profileName: string): string[] => {
-	return Object.entries(aliases)
-		.filter(([, target]) => {
-			return target === profileName;
-		})
-		.map(([name]) => {
-			return name;
-		});
-};
-
 /**
- * Re-renders the launchers of every alias that targets the profile, so an alias never points
- * at an artifact cs has moved or rewritten.
+ * Re-renders every alias launcher, whatever its target, so a launcher on disk never keeps an
+ * older shape than the current renderer writes.
  */
-export const renderAliasLaunchers = async (aliases: Record<string, string>, profileName: string): Promise<string[]> => {
-	const names = aliasesForProfile(aliases, profileName);
+export const renderAliasLaunchers = async (aliases: Record<string, string>): Promise<string[]> => {
+	const names = Object.keys(aliases);
 
-	for (const name of names) {
-		await renderAliasLauncher(name, profileName);
+	for (const [name, target] of Object.entries(aliases)) {
+		await renderAliasLauncher(name, target);
 	}
 
 	return names;

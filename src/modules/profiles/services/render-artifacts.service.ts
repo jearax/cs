@@ -29,8 +29,7 @@ export const renderProfileArtifacts = async (
 
 	await atomicWriteFile(artifactPath, JSON.stringify(rendered, null, 2), ARTIFACT_FILE_MODE);
 
-	// Every alias that points at this profile is re-rendered with it.
-	await renderAliasLaunchers(aliases, profileName);
+	await renderAliasLaunchers(aliases);
 
 	return {
 		settingsPath: artifactPath,

@@ -132,8 +132,11 @@ a one-line script:
 
 ```sh
 #!/bin/sh
-exec claude --settings ~/.config/cs/profiles/work.json
+exec claude --settings ~/.config/cs/profiles/work.json "$@"
 ```
+
+Every argument you pass after the launcher name reaches `claude` — `claude-planner --resume <id>`
+works. A `--settings` you pass yourself wins: the last flag of that kind is the one claude reads.
 
 The launcher holds no secret — the token stays in the profile file it points at. If an older cs
 version left `claude-<profile>` launchers in `bin/`, delete them by hand once; cs no longer makes
