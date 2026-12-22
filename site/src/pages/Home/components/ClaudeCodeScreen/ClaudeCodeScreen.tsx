@@ -24,8 +24,8 @@ type SessionInfo = {
 // The two claude sessions sign in to a subscription; glm bills an API key, and its usage line has no weekly cap.
 const SESSIONS: Record<Session, SessionInfo> = {
 	claude: {
-		model: 'claude-sonnet-5-5[1m]',
-		name: 'claude-sonnet-5.5',
+		model: 'claude-sonnet-5-6[1m]',
+		name: 'claude-sonnet-5.6',
 		effort: 'high',
 		plan: 'Claude Pro',
 		context: '18k/1.0M (2%)',
@@ -42,8 +42,8 @@ const SESSIONS: Record<Session, SessionInfo> = {
 		placeholder: 'Try "how does <filepath> work?"'
 	},
 	planner: {
-		model: 'claude-sonnet-5-5[1m]',
-		name: 'claude-sonnet-5.5',
+		model: 'claude-sonnet-5-6[1m]',
+		name: 'claude-sonnet-5.6',
 		effort: 'high',
 		plan: 'Claude Pro',
 		context: '19k/1.0M (2%)',
