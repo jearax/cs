@@ -35,7 +35,7 @@ describe('the cs config file', () => {
 		expect(notices).toEqual([]);
 		expect(config.currentProfile).toBe('default');
 		expect(config.profiles['default']?.url).toBe('https://api.anthropic.com');
-		expect(config.profiles['default']?.opus).toBe('claude-opus-5-5[1m]');
+		expect(config.profiles['default']?.opus).toBe('claude-opus-5-6[1m]');
 	});
 
 	it('is written with the mode 0600', async () => {

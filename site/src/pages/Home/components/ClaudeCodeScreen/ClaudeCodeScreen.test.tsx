@@ -6,14 +6,14 @@ import ClaudeCodeScreen, { Session } from './ClaudeCodeScreen';
 
 const SESSIONS: Record<Session, { model: string; head: string; reply: string }> = {
 	claude: {
-		model: 'claude-sonnet-5-5[1m]',
-		head: 'claude-sonnet-5-5[1m] with high effort · Claude Pro',
-		reply: "I'm running on claude-sonnet-5.5"
+		model: 'claude-sonnet-5-6[1m]',
+		head: 'claude-sonnet-5-6[1m] with high effort · Claude Pro',
+		reply: "I'm running on claude-sonnet-5.6"
 	},
 	planner: {
-		model: 'claude-sonnet-5-5[1m]',
-		head: 'claude-sonnet-5-5[1m] with high effort · Claude Pro',
-		reply: "I'm running on claude-sonnet-5.5"
+		model: 'claude-sonnet-5-6[1m]',
+		head: 'claude-sonnet-5-6[1m] with high effort · Claude Pro',
+		reply: "I'm running on claude-sonnet-5.6"
 	},
 	cooker: {
 		model: 'glm-5.3-flash[1m]',

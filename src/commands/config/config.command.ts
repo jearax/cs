@@ -12,7 +12,7 @@ import type { Command } from 'commander';
 const EXAMPLE_ROWS: ReadonlyArray<readonly [string, string]> = [
 	['cs config -n planner -t <key>', 'Create planner: URL and models copied from the default record'],
 	['cs config -n planner', 'Show planner, creating it with the default record when missing'],
-	['cs config -n work -s claude-sonnet-5-5', 'Sonnet model; add [1m] if the model supports it and you need it']
+	['cs config -n work -s claude-sonnet-5-6', 'Sonnet model; add [1m] if the model supports it and you need it']
 ];
 
 /** The help renders this field's live value from the current default record as `(default: ...)`. */

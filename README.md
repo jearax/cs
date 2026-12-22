@@ -94,8 +94,8 @@ record and shows it — no flags needed. A name taken by an alias still refuses.
 Omit `--fable` and it mirrors `--opus`, since most providers expose no fable tier. Pass `--fable`
 to set it apart.
 
-A dotted model ID a provider prints — `claude-sonnet-5.5` — can be pasted as-is: cs config stores
-the dash form `claude-sonnet-5-5` (only `claude-` IDs; `gpt-4.1` keeps its dots). Append `[1m]` to
+A dotted model ID a provider prints — `claude-sonnet-5.6` — can be pasted as-is: cs config stores
+the dash form `claude-sonnet-5-6` (only `claude-` IDs; `gpt-4.1` keeps its dots). Append `[1m]` to
 any model ID for the 1M context window.
 
 Leave both `--url` and `--token` empty to let Claude Code use its own `/login` authentication. A
@@ -174,7 +174,7 @@ Removing the entry is manual: `cs remove` and `cs reset` leave your rc file alon
 Append `[1m]` to any model ID to opt that profile into a 1M context window:
 
 ```bash
-cs config -n work -s 'claude-sonnet-5-5[1m]'
+cs config -n work -s 'claude-sonnet-5-6[1m]'
 ```
 
 | Profile has `[1m]` | Env written                                                                   |

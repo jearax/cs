@@ -19,15 +19,16 @@ Short facts about this repository, injected at every session start. Size limits 
 - `scripts/package-info.d.mts` is required (allowJs off, else TS7016).
 - Profiles live in `~/.config/cs/cs.json` (0600); a profile renders only `profiles/<name>.json` (0013); only `cs alias` creates launchers (0024).
 - `cs.json` is schema 1, nothing migrated (0012); save rewrites from the fields cs owns (`toCsConfig`) — hand-added keys are lost.
+- Default model IDs live only in `OFFICIAL_PROFILE` (profile.constant.ts); syncing the model line bumps it, the seed-asserting tests, README/help examples and the site hero transcripts/screens — saved `cs.json` profiles stay untouched.
 - Plans: `.harness/plans/<YYMMDD>-<HHMM>-<slug>/`.
 - Public repo `github.com/jearax/cs`; install script served at cs.jjuidev.com/install.sh; HTTPS remote, no SSH key. Commits: conventional, no AI attribution.
 - Node floor declared 3x (script, engines, site NODE_FLOOR); `--version` must be bare when piped; tsconfig excludes `site/`; no local shellcheck — .harness/docs/build-notes.md
-- Porting into cs or reviewing a port: .claude/skills/cross-repo-port/SKILL.md
+- Porting into cs or reviewing a port (archived skill): .harness/archive/cross-repo-port/SKILL.md
 - `CLAUDE_CODE_OAUTH_TOKEN` may be ignored via the `claude --settings` launcher path; verify with `/status` — global-write path unaffected.
 - Antislop-code on the pending diff (comments only) before each report, then re-run the gate.
 - Decision status, index pipes and doctor secret check have traps — .harness/docs/harness-writing-traps.md
 - Agent edit traps: corrupted long writes, `cd` persists, post-move name sweep — .harness/docs/agent-session-traps.md
 - Release: push main → CI → ghcr image → Dokploy webhook → cs.jjuidev.com; verify with a tmp-HOME install + `--version`.
 - Site hero: transcripts are verbatim captures, Terminal animation and test traps — .harness/docs/site-terminal.md
-- Site vitest browser: `renderHook` is awaited; `act` is a method on its result, not an export.
+- Site vitest browser: `renderHook` is awaited; `act` is a method on its result, not an export; a missing browser needs `pnpm --dir site exec playwright install chromium-headless-shell`.
 - Change together: `scripts/install.sh` + site Install docs (REQUIREMENTS, Install.tsx); README command table + `site/src/constants/commands.constant.ts` (docs Reference, home features).

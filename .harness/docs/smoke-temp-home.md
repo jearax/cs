@@ -26,7 +26,8 @@ real HOME without the user asking for it.
 
 The banner and the rc PATH write need a real TTY: smoke them through a Python pty with a window
 size set (`TIOCSWINSZ`), because `isInteractive` also demands `stdout.columns > 0` — see the
-`cs-command-test` skill. macOS `cat` has no `-A`; inspect bytes with `od -c`.
+archived `cs-command-test` skill (`.harness/archive/cs-command-test/SKILL.md`). macOS `cat` has no
+`-A`; inspect bytes with `od -c`.
 
 ## Guard `H` before every smoke run
 
