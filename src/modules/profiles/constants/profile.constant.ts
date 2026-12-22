@@ -15,9 +15,9 @@ export const OFFICIAL_PROFILE: Profile = {
 	url: 'https://api.anthropic.com',
 	token: '',
 	haiku: 'claude-haiku-5-5[1m]',
-	sonnet: 'claude-sonnet-5-5[1m]',
-	opus: 'claude-opus-5-5[1m]',
-	fable: 'claude-fable-5-1[1m]'
+	sonnet: 'claude-sonnet-5-6[1m]',
+	opus: 'claude-opus-5-6[1m]',
+	fable: 'claude-fable-5-2[1m]'
 };
 
 /** A profile created by `cs config` starts blank, so only the flags that are passed are set. */

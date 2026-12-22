@@ -46,7 +46,7 @@ describe('cs config', () => {
 
 		expect(unwrapped).toContain('Examples:');
 		expect(unwrapped).toContain('Profile name (default: "default")');
-		expect(unwrapped).toContain('Sonnet model (default: "claude-sonnet-5-5[1m]")');
+		expect(unwrapped).toContain('Sonnet model (default: "claude-sonnet-5-6[1m]")');
 		expect(unwrapped).toContain('API base URL (default: "https://api.anthropic.com")');
 		expect(unwrapped).toContain('API token (default: "sk-seed-...oken")');
 		expect(unwrapped).not.toContain('sk-seed-token');
@@ -227,9 +227,9 @@ describe('cs config', () => {
 			url: 'https://api.anthropic.com',
 			token: '',
 			haiku: 'claude-haiku-5-5[1m]',
-			sonnet: 'claude-sonnet-5-5[1m]',
-			opus: 'claude-opus-5-5[1m]',
-			fable: 'claude-fable-5-1[1m]'
+			sonnet: 'claude-sonnet-5-6[1m]',
+			opus: 'claude-opus-5-6[1m]',
+			fable: 'claude-fable-5-2[1m]'
 		});
 
 		expect(await exists(profileArtifactPath('claude'))).toBe(true);
@@ -331,8 +331,8 @@ describe('cs config', () => {
 
 		expect(profile?.['url']).toBe('https://api.anthropic.com');
 		expect(profile?.['token']).toBe('sk-user-key');
-		expect(profile?.['sonnet']).toBe('claude-sonnet-5-5[1m]');
-		expect(profile?.['fable']).toBe('claude-fable-5-1[1m]');
+		expect(profile?.['sonnet']).toBe('claude-sonnet-5-6[1m]');
+		expect(profile?.['fable']).toBe('claude-fable-5-2[1m]');
 	});
 
 	it('does not inherit on an update when the default record has moved on', async () => {
