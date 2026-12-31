@@ -21,6 +21,26 @@ export type ResetResult = {
 	notices: string[];
 };
 
+export type ResetPreview = {
+	profiles: string[];
+	aliases: string[];
+	notices: string[];
+};
+
+export const previewReset = async (): Promise<ResetPreview> => {
+	const { config, notices } = await loadCsConfig();
+
+	return {
+		profiles: Object.keys(config.profiles).filter((name) => {
+			return name !== 'default';
+		}),
+		aliases: listAliases(config).map((alias) => {
+			return alias.name;
+		}),
+		notices
+	};
+};
+
 export const runReset = async (): Promise<ResetResult> => {
 	const { config, notices } = await loadCsConfig();
 

@@ -10,6 +10,7 @@ import { registerEnvCommand } from '@/commands/env/env.command';
 import { registerListCommand } from '@/commands/list/list.command';
 import { registerRemoveCommand } from '@/commands/remove/remove.command';
 import { registerResetCommand } from '@/commands/reset/reset.command';
+import { registerSyncCommand } from '@/commands/sync/sync.command';
 import { registerUseCommand } from '@/commands/use/use.command';
 import { PACKAGE } from '@/core/constants/package.constant';
 import { CliError } from '@/core/errors/cli.error';
@@ -146,6 +147,7 @@ export const createProgram = ({ exitOverride = false }: ProgramOptions = {}): Co
 	registerCurrentCommand(program);
 	registerListCommand(program);
 	registerRemoveCommand(program);
+	registerSyncCommand(program);
 	registerResetCommand(program);
 	registerEnvCommand(program);
 	registerAliasCommand(program);

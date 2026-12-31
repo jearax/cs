@@ -1,4 +1,4 @@
-import { Bot, Cog, List, Power, RefreshCcw, Repeat, Trash2, Variable } from 'lucide-react';
+import { Bot, Cog, List, Power, RefreshCcw, RefreshCw, Repeat, Trash2, Variable } from 'lucide-react';
 
 import { COMMANDS } from '@/constants/commands.constant';
 import { docsHref } from '@/constants/routes.constant';
@@ -10,6 +10,7 @@ const ICON_BY_COMMAND = {
 	current: Repeat,
 	list: List,
 	remove: Trash2,
+	sync: RefreshCw,
 	reset: RefreshCcw,
 	env: Variable,
 	alias: Bot
