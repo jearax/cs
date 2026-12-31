@@ -57,6 +57,7 @@ cs current
 | `cs current`                        | Show the active profile and the profiles that have a rendered file |
 | `cs list` (`ls`)                    | List all profiles                                                  |
 | `cs remove <profile>` (`rm`)        | Delete one or more profiles (`default` cannot be removed)          |
+| `cs sync`                           | Move `default` to the current Claude model IDs                     |
 | `cs reset`                          | Delete every profile except `default`, restore its official values |
 | `cs env`                            | Interactive editor for extra env vars (global or per-profile)      |
 | `cs alias <name> <profile>`         | Create or re-point the `claude-<name>` launcher for a profile      |
@@ -110,6 +111,37 @@ carries one credential: the API token and the oauth token exclude each other.
 | `--token` with `--oauth-token` | two credentials in one profile         | clear one: `-t ""` or `--oauth-token ""` |
 
 `-h` is the help flag on every command, so the Haiku model has no short form.
+
+## `cs sync`
+
+A new cs version ships newer Claude model IDs but never touches a saved profile, so `default` keeps
+its old models — and hands them to every profile you create from it. After an update, run:
+
+```bash
+cs sync
+```
+
+```
+Profile "default" synced.
+Sonnet: claude-sonnet-5-5[1m] → claude-sonnet-5-6[1m]
+```
+
+It writes the four model IDs of `default` and nothing else: the URL, the tokens and the env stay,
+and so does every other profile. When `default` is the active profile, `~/.claude/settings.json`
+is updated too. A model you set on `default` by hand is overwritten; the output shows the old value.
+
+The model IDs come from the installed cs, so update cs first. A `default` that points at another
+provider is refused, since that provider may not serve the Claude models.
+
+## `cs reset`
+
+`cs reset` deletes every profile except `default`, clears every alias, and restores `default` to its
+official values — its token and env included. It lists what goes and asks first; the answer defaults
+to no.
+
+| Flag      | Alias | Description                                        |
+| --------- | ----- | -------------------------------------------------- |
+| `--force` | `-f`  | Skip the confirmation; required without a terminal |
 
 ## How a profile is delivered
 

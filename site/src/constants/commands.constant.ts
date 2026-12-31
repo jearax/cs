@@ -1,5 +1,5 @@
 /**
- * The eight commands, from `src/commands/` and the README's command table. The summary is the
+ * The nine commands, from `src/commands/` and the README's command table. The summary is the
  * command's own description; the details are what the command actually does.
  */
 export type CommandInfo = {
@@ -58,12 +58,20 @@ export const COMMANDS: readonly CommandInfo[] = [
 			'Answers to `rm` and takes several names. `default` cannot be removed; one unknown name removes nothing. Aliases that point at a removed profile go with it.'
 	},
 	{
+		name: 'sync',
+		slug: 'reference',
+		command: 'cs sync',
+		summary: 'Move `default` to the current Claude model IDs. Run it after updating cs.',
+		details:
+			'Writes the four model IDs of `default` and nothing else: its URL, tokens and env stay, and so does every other profile. A `default` on another provider is refused.'
+	},
+	{
 		name: 'reset',
 		slug: 'reference',
 		command: 'cs reset',
-		summary: 'Start over.',
+		summary: 'Start over. Asks first; `--force` (`-f`) skips the question.',
 		details:
-			'Deletes every profile except `default` and restores its official values. The escape hatch when cs.json went somewhere you did not intend.'
+			'Lists what goes, asks, then deletes every profile except `default` and every alias, and restores the official values of `default`. Without a terminal it needs `--force`. The escape hatch when cs.json went somewhere you did not intend.'
 	},
 	{
 		name: 'env',

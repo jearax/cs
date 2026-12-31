@@ -90,7 +90,7 @@ describe('the alias launcher', () => {
 		await runCli(['alias', 'planner', 'work']);
 		await runCli(['alias', 'cooker', 'work']);
 
-		const { stdout, exitCode } = await runCli(['reset']);
+		const { stdout, exitCode } = await runCli(['reset', '--force']);
 
 		expect(stdout).toContain('Removed aliases: planner, cooker');
 		expect(exitCode).toBe(0);
